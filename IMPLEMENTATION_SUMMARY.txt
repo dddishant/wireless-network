@@ -1,0 +1,91 @@
+================================================================================
+IMPLEMENTATION SUMMARY - CSEN 331 Wireless Programming Assignment
+================================================================================
+
+PROJECT STRUCTURE:
+==================
+
+1. checksum.h
+   - Contains the FCS (Frame Check Sequence) calculation functions
+   - generate32bitChecksum(): Internal function for checksum generation
+   - getCheckSumValue(): Main function to calculate FCS for frames
+   - Exactly as provided in the assignment specification
+
+2. frame.h
+   - Defines all IEEE 802.11 frame structures
+   - FrameControl structure (2 bytes) with all control bits
+   - IEEE80211Frame structure with all required fields
+   - UDPPayload structure wrapping frames with start/end markers
+   - Frame type and subtype constants
+   - Uses __attribute__((packed)) to prevent padding
+
+3. client.c
+   - Mobile client implementation
+   - Implements all required frame exchanges:
+     * Association Request
+     * Probe Request
+     * RTS (Request To Send)
+     * Data frames
+   - Timeout and retry mechanism (3 seconds, 3 retries)
+   - Error handling and testing scenarios
+   - Multiple frame transmission (5 fragmented frames)
+   - Mixed frame test (1 correct + 4 with errors)
+
+4. ap.c (Access Point)
+   - Server implementation
+   - Handles all frame types from client:
+     * Association Response
+     * Probe Response
+     * CTS (Clear To Send)
+     * ACK (Acknowledgment)
+   - FCS verification for all received frames
+   - Error detection and reporting
+   - Continuous listening mode
+
+5. Makefile
+   - Compiles both client and ap programs
+   - Flags: -Wall -Wextra -std=c99
+   - Clean target to remove executables
+
+6. README.txt
+   - Complete documentation
+   - Compilation instructions
+   - Execution instructions
+   - Feature list and testing procedures
+
+KEY FEATURES IMPLEMENTED:
+=========================
+
+✓ UDP Socket Programming
+✓ IEEE 802.11 Frame Format
+✓ Frame Encapsulation (Start/End 0xFFFF)
+✓ Frame Types: Association, Probe, RTS/CTS, Data/ACK
+✓ FCS Calculation and Verification
+✓ Timeout and Retry Mechanism (3 sec, 3 retries)
+✓ To DS and From DS Fields
+✓ Duration ID Management
+✓ Fragmentation Support (More Fragment bit)
+✓ Error Handling (FCS Error, Timeout, ACK Missing)
+
+MAC Address Configuration (Dishant Hirpara):
+- Client MAC: 44:48:01:02:03:04
+- AP MAC: AA:BB:CC:DD:EE:44
+
+HOW TO USE FOR DEMO:
+====================
+
+1. Open two terminal windows side by side
+
+2. Terminal 1 (AP):
+   cd dishant
+   ./ap
+
+3. Terminal 2 (Client):
+   cd dishant
+   ./client
+
+4. Observe the frame exchanges in both terminals
+
+5. The client will automatically run through all test scenarios
+
+================================================================================

@@ -1,0 +1,85 @@
+================================================================================
+SUBMISSION CHECKLIST - CSEN 331 Wireless Programming Assignment
+================================================================================
+
+AUTHOR: Dishant Hirpara
+
+BEFORE SUBMISSION:
+==================
+
+1. [✓] Source Code Files
+   - client.c (Client program)
+   - ap.c (Access Point server program)
+   - frame.h (Frame structure definitions)
+   - checksum.h (FCS calculation functions)
+
+2. [✓] Build Files
+   - Makefile (Compilation script)
+
+3. [✓] Documentation
+   - README.txt (Compilation and execution instructions)
+
+4. [ ] Screenshots/Output Files
+   - Take screenshots of the three error scenarios:
+     a) "FCS (Frame Check Sequence) Error"
+     b) "Access Point does not respond"
+     c) "No ACK received from AP"
+   - Save as: error_screenshots.pdf, error_screenshots.png, or error_screenshots.jpg
+
+5. [ ] Update README.txt
+   - Add your student ID in the AUTHOR INFORMATION section (if required)
+
+COMPILATION TEST:
+=================
+
+Before submitting, verify compilation works:
+
+   cd dishant
+   make clean
+   make
+
+Expected output:
+   rm -f client ap
+   gcc -Wall -Wextra -std=c99 -o client client.c
+   gcc -Wall -Wextra -std=c99 -o ap ap.c
+
+EXECUTION TEST:
+===============
+
+Terminal 1 (Start AP):
+   ./ap
+
+Expected output:
+   Access Point started on port 8080
+   AP MAC: AA:BB:CC:DD:EE:44
+   Waiting for frames from client...
+
+Terminal 2 (Start Client):
+   ./client
+
+Expected output:
+   Client started. Connecting to AP at 127.0.0.1:8080
+   Client MAC: 44:48:01:02:03:04
+   AP MAC: AA:BB:CC:DD:EE:44
+
+   === Association Request/Response ===
+   Client: Sending Association Request (Attempt 1)
+   Client: Received Association Response
+   ...
+
+FILES TO SUBMIT:
+================
+
+Submit the following files in a ZIP or TAR archive:
+
+1. client.c
+2. ap.c
+3. frame.h
+4. checksum.h
+5. Makefile
+6. README.txt
+7. error_screenshots.pdf (or .png/.jpg)
+
+Archive name suggestion: CSEN331_DishantHirpara_StudentID.zip
+
+================================================================================
